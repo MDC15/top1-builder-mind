@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOP1% Builder Mind — Mindset OS cho AI Agents</title>
+<meta name="description" content="10 Agent Skills + AGENTS.md dạy AI coding agent quyết định như người làm sản phẩm top 1%: hiểu vấn đề, cắt scope, ship nhỏ, đo thật, tự tiến hóa.">
+<meta property="og:title" content="TOP1% Builder Mind">
+<meta property="og:description" content="10 Agent Skills + AGENTS.md cho AI coding agents. Cài 1 lệnh cho Claude Code, Codex, Cursor, OpenCode.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #0b1020; --panel: #121a2f; --panel-2: #18233d; --text: #e5ecff;
+    --muted: #93a2c9; --border: #243255; --good: #22c55e; --accent: #60a5fa; --accent-2: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.55;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(1100px 560px at 15% -10%, #1c2c58 0%, var(--bg) 58%) fixed;
+  }
+  a { color: #93c5fd; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header.site {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 0; flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; letter-spacing: -.2px; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav.links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  nav.links a { color: var(--muted); }
+  nav.links a:hover { color: var(--text); }
+  .hero { padding: 40px 0 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px;
+    background: var(--panel-2); border: 1px solid var(--border); color: #c7d2fe;
+  }
+  h1 { margin: 0 0 12px; font-size: clamp(34px, 6vw, 58px); line-height: 1.05; letter-spacing: -1px; }
+  h1 .grad { background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { max-width: 760px; font-size: clamp(16px, 2vw, 19px); color: #c6d2ee; margin: 0 0 22px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+    font-weight: 700; font-size: 15px; border: 1px solid var(--border); color: var(--text);
+    background: var(--panel); transition: transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover { text-decoration: none; border-color: #3b82f6; transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; }
+  .grid { display: grid; gap: 18px; }
+  .grid.two { grid-template-columns: 1.05fr .95fr; }
+  .grid > * { min-width: 0; }
+  @media (max-width: 860px) { .grid.two { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; min-width: 0; }
+  .card h2 { margin: 0 0 12px; font-size: 17px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .cmd {
+    position: relative; background: #0a1226; border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 78px 11px 12px; margin: 10px 0 0;
+  }
+  .cmd code {
+    display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; color: #dbe7ff; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+  }
+  .cmd .label { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .copy {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: var(--panel-2); color: #c7d2fe; border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer;
+  }
+  .copy:hover { border-color: var(--accent); color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 26px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .stat .value { font-size: 27px; font-weight: 800; line-height: 1.15; }
+  .stat .value.good { color: #86efac; }
+  .stat .value.accent { color: #93c5fd; }
+  .stat .label { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  section { padding: 34px 0 6px; }
+  h2.section { margin: 0 0 16px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.4px; }
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .before-after { grid-template-columns: 1fr; } }
+  .ba { border-radius: 16px; padding: 18px 20px; border: 1px solid var(--border); background: var(--panel); }
+  .ba.before { border-color: #7f1d1d; }
+  .ba.after { border-color: #14532d; }
+  .ba .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .ba.before .tag { color: #fca5a5; }
+  .ba.after .tag { color: #86efac; }
+  .ba p { margin: 8px 0 0; color: #c6d2ee; font-size: 14px; }
+  .loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; counter-reset: step; }
+  .step { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .step .n { color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: .08em; }
+  .step strong { display: block; margin: 3px 0 2px; font-size: 14px; }
+  .step span.desc { color: var(--muted); font-size: 12.5px; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .skill { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; }
+  .skill code { color: #bfdbfe; font-size: 13.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .skill p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .eval { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
+  @media (max-width: 700px) { .eval { grid-template-columns: 1fr; } }
+  .score-big { display: flex; align-items: baseline; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .score-big .from { font-size: 34px; font-weight: 800; color: #fca5a5; }
+  .score-big .arrow { color: var(--muted); font-size: 20px; }
+  .score-big .to { font-size: 52px; font-weight: 900; color: #86efac; }
+  .score-big .unit { color: var(--muted); font-size: 13px; }
+  .caveat { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #1e293b; border: 1px dashed #475569; color: #cbd5e1; font-size: 13px; }
+  .bar-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 10px; align-items: center; font-size: 12.5px; margin: 7px 0; }
+  .bar-label { color: #c6d2ee; }
+  .track { height: 8px; border-radius: 999px; background: #0c1428; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; }
+  .fill.before { background: #ef4444; }
+  .fill.after { background: #22c55e; }
+  .score-num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .compat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .compat span { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #c7d2fe; }
+  footer { margin: 44px 0 0; padding: 22px 0 34px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#">TOP1%<span>Builder Mind</span></a>
+    <nav class="links" aria-label="Điều hướng chính">
+      <a href="#install">Cài đặt</a>
+      <a href="#skills">10 Skills</a>
+      <a href="#eval">Kết quả đo</a>
+      <a href="report.html">Dashboard</a>
+      <a href="https://github.com/MDC15/top1-builder-mind#readme">README</a>
+      <a href="https://github.com/MDC15/top1-builder-mind">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="pills">
+        <span class="pill">Agent Skills spec</span>
+        <span class="pill">Claude Code plugin</span>
+        <span class="pill">AGENTS.md</span>
+        <span class="pill">MIT</span>
+      </div>
+      <h1 id="hero-title">Dạy AI <span class="grad">quyết định</span> như người làm sản phẩm top 1%.</h1>
+      <p class="lead">
+        Không dạy AI code nhanh hơn. <strong>TOP1% Builder Mind</strong> là bộ 10 Agent Skills + một
+        <code>AGENTS.md</code> luôn bật, giúp coding agent hiểu vấn đề thật, cắt scope, ship bản nhỏ nhất
+        đáng giá, đo bằng số và tự tiến hóa từ kết quả.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Cài trong 1 lệnh</a>
+        <a class="btn" href="report.html">Xem dashboard đánh giá →</a>
+      </div>
+
+      <div class="stats" aria-label="Số liệu nổi bật">
+        <div class="stat"><div class="value accent">10</div><div class="label">Agent Skills chuẩn mở</div></div>
+        <div class="stat"><div class="value good">38 → 85</div><div class="label">Điểm rubric trước / sau (+47.5)</div></div>
+        <div class="stat"><div class="value">7</div><div class="label">Trục rubric, thang 100</div></div>
+        <div class="stat"><div class="value accent">1</div><div class="label">Lệnh cài cho mọi agent</div></div>
+      </div>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-title">
+      <h2 class="section" id="compare-title">Khác biệt nằm ở quyết định trước khi code</h2>
+      <div class="before-after">
+        <div class="ba before">
+          <div class="tag">Agent bình thường</div>
+          <h3>Nhận prompt → code → xong</h3>
+          <p>Đọc URL, dựng lại landing page thật đẹp, thêm waitlist, newsletter, blog, dark mode. Nhìn ổn nhưng không có người dùng cụ thể, không cắt gì, không có số đo.</p>
+        </div>
+        <div class="ba after">
+          <div class="tag">Agent có Builder Mind</div>
+          <h3>Hiểu vấn đề → cắt → ship nhỏ → đo → học</h3>
+          <p>Thu hẹp người dùng, họp council, cắt sạch marketing, chốt một luồng “cửa sổ đầu tiên trong 5 phút”, đặt ngưỡng đo và ghi dự đoán trước khi code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 class="section" id="install-title">Cài đặt</h2>
+      <div class="grid two">
+        <div class="card">
+          <h2>Claude Code plugin — dùng mọi project</h2>
+          <p class="muted">Cài 10 skills + hook <code>SessionStart</code> tự nạp <code>AGENTS.md</code>. Bật auto-update trong <code>/plugin</code> để nhận bản mới.</p>
+          <div class="cmd">
+            <span class="label">Trong Claude Code</span>
+            <code id="cmd-plugin">/plugin install top1-builder-mind --marketplace MDC15/top1-builder-mind</code>
+            <button class="copy" type="button" data-copy="cmd-plugin">Copy</button>
+          </div>
+          <div class="cmd">
+            <span class="label">Hoặc từ shell</span>
+            <code id="cmd-cli">claude plugin install top1-builder-mind --marketplace MDC15/top1-builder-mind</code>
+            <button class="copy" type="button" data-copy="cmd-cli">Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Một project, mọi agent</h2>
+          <p class="muted">Thêm <code>AGENTS.md</code>, <code>mindset/</code>, <code>templates/</code>, <code>memory/</code> (không ghi đè dữ liệu cũ) và skills vào <code>.agents/skills</code> + <code>.claude/skills</code>.</p>
+          <div class="cmd">
+            <span class="label">curl | bash (chạy trong thư mục project)</span>
+            <code id="cmd-install">curl -fsSL https://raw.githubusercontent.com/MDC15/top1-builder-mind/main/install.sh | bash -s -- .</code>
+            <button class="copy" type="button" data-copy="cmd-install">Copy</button>
+          </div>
+          <div class="cmd">
+            <span class="label">Chỉ cài skills</span>
+            <code id="cmd-skills">npx skills add MDC15/top1-builder-mind --all</code>
+            <button class="copy" type="button" data-copy="cmd-skills">Copy</button>
+          </div>
+          <p class="muted" style="margin-top:12px">Sau khi cài, mở agent và nói: <em>“Đọc AGENTS.md, chạy discover-problem cho ý tưởng của tôi.”</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop" aria-labelledby="loop-title">
+      <h2 class="section" id="loop-title">Vòng lặp 7 bước bắt buộc</h2>
+      <div class="loop">
+        <div class="step"><div class="n">01</div><strong>Problem</strong><span class="desc">Của ai, đau cỡ nào, bằng chứng đâu?</span></div>
+        <div class="step"><div class="n">02</div><strong>Council</strong><span class="desc">7 góc nhìn phản biện thật, không gật cho vui.</span></div>
+        <div class="step"><div class="n">03</div><strong>Cut</strong><span class="desc">Bản nhỏ nhất mà người dùng vẫn “wow”.</span></div>
+        <div class="step"><div class="n">04</div><strong>Spec</strong><span class="desc">PR/FAQ + tiêu chí pass/fail trước khi code.</span></div>
+        <div class="step"><div class="n">05</div><strong>Ship</strong><span class="desc">Bản thô chạm người dùng thật, có 1 metric chính.</span></div>
+        <div class="step"><div class="n">06</div><strong>Reflect</strong><span class="desc">Ghi decision + outcome vào memory.</span></div>
+        <div class="step"><div class="n">07</div><strong>Evolve</strong><span class="desc">Rút bài học từ dữ liệu, đề xuất sửa skill.</span></div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 class="section" id="skills-title">10 Agent Skills</h2>
+      <div class="skills">
+        <div class="skill"><code>discover-problem</code><p>Tìm vấn đề thật và người dùng cụ thể trước khi viết code.</p></div>
+        <div class="skill"><code>working-backwards</code><p>Viết PR/FAQ và spec từ trải nghiệm người dùng trước khi xây.</p></div>
+        <div class="skill"><code>scope-cutting</code><p>Cắt scope xuống bản nhỏ nhất vẫn khiến người dùng wow.</p></div>
+        <div class="skill"><code>taste-review</code><p>Rà taste, chi tiết trải nghiệm và đủ state trước khi ship.</p></div>
+        <div class="skill"><code>ship-fast</code><p>Ship bản thô chạm người dùng thật, gắn đo lường, lặp nhanh.</p></div>
+        <div class="skill"><code>engineering-excellence</code><p>Giải pháp kỹ thuật đơn giản, nhanh, bền; tránh abstraction sớm.</p></div>
+        <div class="skill"><code>growth-loop</code><p>Thiết kế vòng lặp tăng trưởng, kênh phân phối, thí nghiệm 2 tuần.</p></div>
+        <div class="skill"><code>pricing</code><p>Định giá theo giá trị và kiểm chứng sẵn sàng trả tiền.</p></div>
+        <div class="skill"><code>council-review</code><p>Họp 7 ghế tranh biện cho quyết định khó đảo ngược.</p></div>
+        <div class="skill"><code>self-evolve</code><p>Phản tư và đề xuất cập nhật mindset/skill từ dữ liệu thật.</p></div>
+      </div>
+    </section>
+
+    <section id="eval" aria-labelledby="eval-title">
+      <h2 class="section" id="eval-title">Kết quả đo trước / sau</h2>
+      <div class="card">
+        <div class="eval">
+          <div>
+            <div class="score-big">
+              <span class="from">38</span>
+              <span class="arrow">→</span>
+              <span class="to">85</span>
+            </div>
+            <p class="muted" style="text-align:center;margin:8px 0 0">Cùng brief <em>“Làm một sản phẩm như gpui.rs”</em> · +47.5 điểm</p>
+          </div>
+          <div aria-label="So sánh điểm từng trục">
+            <div class="bar-row"><span class="bar-label">Problem</span><div class="track"><div class="fill before" style="width:30%"></div></div><div class="track"><div class="fill after" style="width:90%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">Subtraction</span><div class="track"><div class="fill before" style="width:20%"></div></div><div class="track"><div class="fill after" style="width:90%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">Wow</span><div class="track"><div class="fill before" style="width:70%"></div></div><div class="track"><div class="fill after" style="width:80%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">Speed</span><div class="track"><div class="fill before" style="width:60%"></div></div><div class="track"><div class="fill after" style="width:90%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">Distribution</span><div class="track"><div class="fill before" style="width:20%"></div></div><div class="track"><div class="fill after" style="width:80%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">Engineering</span><div class="track"><div class="fill before" style="width:60%"></div></div><div class="track"><div class="fill after" style="width:80%"></div></div></div>
+            <div class="bar-row"><span class="bar-label">Reflection</span><div class="track"><div class="fill before" style="width:0%"></div></div><div class="track"><div class="fill after" style="width:80%"></div></div></div>
+            <div class="muted" style="margin-top:8px">Thanh đỏ: trước · Thanh xanh: sau · Thang 10 mỗi trục</div>
+          </div>
+        </div>
+        <p class="caveat">
+          <strong>Minh bạch:</strong> đây là điểm rubric do agent tự chấm trên mô tả hành vi mô phỏng của hai lần chạy,
+          <strong>không phải LLM-judge benchmark độc lập</strong>. Case, rubric và ghi chú đều công khai trong repo.
+          <a href="report.html">Xem chi tiết trên dashboard →</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="compat" aria-labelledby="compat-title">
+      <h2 class="section" id="compat-title">Chuẩn &amp; tương thích</h2>
+      <div class="card">
+        <p class="muted" style="margin-top:0">Mỗi skill được validate bằng <code>scripts/validate.py --strict</code> và <code>skills-ref validate</code> chính thức. Plugin được validate bằng <code>claude plugin validate</code>.</p>
+        <div class="compat" aria-label="Các agent tương thích">
+          <span>Claude Code</span>
+          <span>Codex</span>
+          <span>Cursor</span>
+          <span>OpenCode</span>
+          <span>Copilot coding agent</span>
+          <span>Agent Skills spec</span>
+          <span>AGENTS.md</span>
+        </div>
+        <p class="muted" style="margin-bottom:0">
+          Tài liệu: <a href="https://agentskills.io/specification">Agent Skills spec</a> ·
+          <a href="https://code.claude.com/docs/en/plugins">Claude Code plugins</a> ·
+          <a href="https://agents.md/">AGENTS.md</a> ·
+          <a href="https://opencode.ai/docs/skills/">OpenCode skills</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="padding:0">
+      <span>TOP1% Builder Mind · MIT License · Made for builders</span>
+      <span>
+        <a href="https://github.com/MDC15/top1-builder-mind">GitHub</a> ·
+        <a href="report.html">Dashboard</a> ·
+        <a href="https://github.com/MDC15/top1-builder-mind/blob/main/README.en.md">English</a> ·
+        <a href="https://github.com/MDC15/top1-builder-mind/blob/main/CONTRIBUTING.md">Contributing</a>
+      </span>
+    </div>
+    <span class="sr-only" id="copy-status" aria-live="polite"></span>
+  </footer>
+</div>
+<script>
+  (function () {
+    var status = document.getElementById('copy-status');
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        var text = el ? el.textContent : '';
+        function done(ok) {
+          btn.textContent = ok ? 'Đã copy' : 'Lỗi';
+          if (status) status.textContent = ok ? 'Đã copy lệnh vào clipboard' : 'Không copy được';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'absolute';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(area);
+          done(ok);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

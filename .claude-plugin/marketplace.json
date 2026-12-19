@@ -1,0 +1,26 @@
+{
+  "name": "top1-builder-mind",
+  "description": "TOP1% Builder Mind — product-builder skills and always-on AGENTS.md playbook for AI coding agents.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "MDC15",
+    "url": "https://github.com/MDC15"
+  },
+  "plugins": [
+    {
+      "name": "top1-builder-mind",
+      "displayName": "TOP1% Builder Mind",
+      "source": "./",
+      "description": "10 product-builder Agent Skills plus an always-on AGENTS.md playbook: discover the real problem, cut scope, ship the smallest wow, measure, reflect, evolve.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [
+        "agents",
+        "agent-skills",
+        "product",
+        "mindset",
+        "mvp"
+      ]
+    }
+  ]
+}

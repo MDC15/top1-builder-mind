@@ -1,0 +1,29 @@
+{
+  "name": "top1-builder-mind",
+  "displayName": "TOP1% Builder Mind",
+  "version": "1.0.0",
+  "description": "Product-builder mindset for AI coding agents: 10 Agent Skills (discover-problem, working-backwards, scope-cutting, taste-review, shipping, engineering, growth, pricing, council-review, self-evolve) plus an always-on AGENTS.md playbook.",
+  "author": {
+    "name": "MDC15",
+    "url": "https://github.com/MDC15"
+  },
+  "homepage": "https://github.com/MDC15/top1-builder-mind#readme",
+  "repository": "https://github.com/MDC15/top1-builder-mind",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "agents",
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "product",
+    "mindset",
+    "mvp"
+  ],
+  "metadata": {
+    "skills": "10"
+  }
+}

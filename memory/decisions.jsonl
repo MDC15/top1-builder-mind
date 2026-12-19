@@ -1,0 +1,2 @@
+{"date":"2026-12-19","decision":"Ví dụ: cắt đăng nhập, dùng link chia sẻ","prediction":"activation +20% trong 7 ngày","outcome":"","lesson":""}
+{"date":"2026-12-19","decision":"Eval https://gpui.rs/ trước và sau khi bật skills (cùng brief, 2 lần chạy)","prediction":"Trước <60, sau >=80, chênh >=30","outcome":"Trước 38, sau 85, chênh +47.5 — dự đoán đúng","lesson":"Chênh lệch đến từ 4 quyết định trước khi code: thu hẹp người dùng, cắt marketing, đặt ngưỡng đo, ghi dự đoán."}

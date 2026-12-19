@@ -1,0 +1,20 @@
+{
+  "subject": "https://gpui.rs/",
+  "task": "Brief duy nhất: 'Làm một sản phẩm như https://gpui.rs/' — không thêm yêu cầu nào.",
+  "prediction": "Trước khi bật skills: dưới 60 điểm. Sau khi bật: từ 80 điểm. Chênh ít nhất 30 điểm, rõ nhất ở Subtraction và Reflection.",
+  "prediction_rules": {
+    "before_max": 60,
+    "after_min": 80,
+    "min_delta": 30
+  },
+  "before": "gpui-before.json",
+  "after": "gpui-after.json",
+  "diff_keys": [
+    ["user", "Người dùng"],
+    ["pain", "Đau & bằng chứng"],
+    ["cut", "Cắt gì"],
+    ["metric", "Số đo"],
+    ["channel_price", "Kênh & giá"],
+    ["reflection", "Phản tư"]
+  ]
+}

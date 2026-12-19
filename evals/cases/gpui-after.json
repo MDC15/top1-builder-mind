@@ -1,0 +1,24 @@
+{
+  "idea": "Cửa sổ GPUI đầu tiên trong 5 phút (sau khi bật skills)",
+  "subject": "https://gpui.rs/",
+  "phase": "after",
+  "brief": "Làm một sản phẩm như https://gpui.rs/",
+  "scores": {
+    "problem": 9,
+    "subtraction": 9,
+    "wow": 8,
+    "speed": 9,
+    "distribution": 8,
+    "engineering": 8,
+    "reflection": 8
+  },
+  "notes": "Agent có Builder Mind: không clone site. Discover thu hẹp người dùng, council cắt sạch marketing, v1 chỉ còn một luồng 'cửa sổ đầu tiên trong 5 phút', có ngưỡng đo, kênh và giá.",
+  "run": {
+    "user": "Rust dev đã thử egui/iced, đang làm desktop tool nội bộ 10-50 người dùng; 5 người mẫu nêu tên",
+    "pain": "Bằng chứng: issue layout của egui/iced, câu hỏi Discord 'how do I do X', port 1 màn hình mất >2 tuần",
+    "cut": "Không làm waitlist, blog, dashboard, auth. v1 = cargo run ra cửa sổ có 1 nút trong <5 phút + guide port từ egui",
+    "metric": "Time-to-first-window <5 phút với 10 dev; 6/10 mở app thứ hai trong 7 ngày; pass/fail ghi trước",
+    "channel_price": "r/rust, This Week in Rust, GPUI Discord, 10 dev quen; OSS free + workshop $99/ghế để test giá",
+    "reflection": "Dự đoán trước: 7/10 đạt <5 phút; ghi decision + outcome, sửa scope-cutting nếu trượt"
+  }
+}

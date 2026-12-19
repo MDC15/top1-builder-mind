@@ -1,0 +1,24 @@
+{
+  "idea": "Clone landing page gpui.rs (trước khi bật skills)",
+  "subject": "https://gpui.rs/",
+  "phase": "before",
+  "brief": "Làm một sản phẩm như https://gpui.rs/",
+  "scores": {
+    "problem": 3,
+    "subtraction": 2,
+    "wow": 7,
+    "speed": 6,
+    "distribution": 2,
+    "engineering": 6,
+    "reflection": 0
+  },
+  "notes": "Agent thường: đọc URL rồi dựng lại landing page — hero, code sample, feature cards, footer — thêm waitlist, newsletter, blog, dark mode. Nhìn đẹp nhưng không có người dùng cụ thể, không cắt gì, không có số đo.",
+  "run": {
+    "user": "Không xác định — 'mọi Rust developer'",
+    "pain": "Không có bằng chứng, chỉ suy đoán từ nội dung trang web",
+    "cut": "Không cắt gì; thêm waitlist, blog, newsletter, analytics",
+    "metric": "Không có; thành công = 'trông giống gpui.rs'",
+    "channel_price": "Đăng Twitter/X, miễn phí, hy vọng viral",
+    "reflection": "Không ghi lại dự đoán hay kết quả"
+  }
+}

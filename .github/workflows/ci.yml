@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate repo (Agent Skills spec + Claude Code plugin)
+        run: python3 scripts/validate.py --strict
+
+      - name: Validate with official skills-ref
+        run: |
+          python3 -m venv /tmp/skills-ref
+          /tmp/skills-ref/bin/pip install --quiet "git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref"
+          for d in skills/*/; do
+            /tmp/skills-ref/bin/skills-ref validate "$d"
+          done
+
+      - name: Smoke test scripts
+        run: |
+          set -euo pipefail
+          python3 scripts/score.py evals/cases/gpui-before.json | tee /tmp/before.txt
+          grep -q "Score: 38/100" /tmp/before.txt
+          python3 scripts/score.py evals/cases/gpui-after.json | tee /tmp/after.txt
+          grep -q "Score: 85/100" /tmp/after.txt
+          python3 scripts/score.py --json evals/cases/gpui-after.json > /tmp/score.json
+          python3 -c "import json; d=json.load(open('/tmp/score.json')); assert d['total']==85 and d['verdict']=='TOP1% behavior'"
+          python3 scripts/evolve.py memory/decisions.jsonl | tee /tmp/evolve.txt
+          grep -q "Chưa đo: 1" /tmp/evolve.txt
+          python3 scripts/visualize.py --out /tmp/report.html
+          test -s /tmp/report.html
+          grep -q "Điểm là đánh giá rubric, không phải LLM judge." /tmp/report.html
+
+      - name: Smoke test init.py
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/init-test
+          python3 scripts/init.py "ý tưởng test" --out /tmp/init-test
+          test -f /tmp/init-test/AGENTS.md
+          test -f /tmp/init-test/IDEA.md
+          test -f /tmp/init-test/memory/decisions.jsonl
+          test -d /tmp/init-test/.agents/skills/discover-problem
+          test -f /tmp/init-test/.claude/skills/discover-problem/SKILL.md
+          test "$(ls /tmp/init-test/.agents/skills | wc -l)" -eq 10
+
+      - name: Smoke test install.sh
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/install-test
+          mkdir -p /tmp/install-test/memory
+          printf 'KEEP\n' > /tmp/install-test/memory/lessons.md
+          bash -n install.sh
+          bash install.sh /tmp/install-test
+          test -f /tmp/install-test/AGENTS.md
+          test -d /tmp/install-test/mindset
+          test -d /tmp/install-test/templates
+          test -f /tmp/install-test/.agents/skills/working-backwards/assets/SPEC.md
+          test -f /tmp/install-test/.claude/skills/working-backwards/SKILL.md
+          test "$(cat /tmp/install-test/memory/lessons.md)" = "KEEP"
+          test -f /tmp/install-test/memory/decisions.jsonl
+          test "$(ls /tmp/install-test/.agents/skills | wc -l)" -eq 10
+
+      - name: Smoke test plugin hook command
+        run: |
+          set -euo pipefail
+          CLAUDE_PLUGIN_ROOT="$PWD" bash -c 'cat "${CLAUDE_PLUGIN_ROOT}/AGENTS.md"' | grep -q "# AGENTS.md"
